@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRCode</title>
+     <link rel="stylesheet" href="{{url_for('static',filename="style.css")}}">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-300">
+    <div class="container mx-auto p-4">
+        <div class="text-2xl font-bold mb-3 text-center">Your QR Code</div>
+        <div class="flex flex-col justify-center gap-3 text-center items-center"> 
+            <img id="img" src="data:image/png;base64,{{img_str}}" alt="" class="h-90 w-90">
+            <a href="/" class="font-bold text-blue-400 text-xl text-center">Generate another QR code</a>
+            <div class="flex font-bold gap-6">
+            <button onclick="download()" class="bg-blue-500 py-1 px-2 text-white rounded"><i class="fa-solid fa-download mr-2"></i>Download QR Code</button>
+            <button onclick="share()" id="share" class="bg-green-600 py-1 px-2 text-white rounded"><i class="fa-solid fa-share-from-square mr-2"></i>Share QR Code</button>
+            </div>
+
+        </div>
+        
+         
+    </div>
+   <script>
+    download=()=>{
+        const img=document.getElementById('img')
+        const url=img.src;
+        const a=document.createElement('a')
+        a.href=url;
+        a.download='grcode.png'
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+    }
+    share=()=>{
+        const img=document.getElementById('img')
+        const url=img.src;
+        fetch(url).then(res=>res.blob()).then(blob=>{
+            const file=new File([blob],'qrcode.png',{type:'image/png'});
+            navigator.share({
+                title:'QRCode',
+                text:'check out this QR Code!!!!',
+                files:[file]
+            })
+        })
+    }
+
+   </script>
+</body>
+</html>
